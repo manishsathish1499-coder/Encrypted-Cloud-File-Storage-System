@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Encrypted Cloud File Storage</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            color: white;
+        }
+
+        h1 {
+            margin-top: 40px;
+        }
+
+        .container {
+            background: white;
+            color: black;
+            width: 70%;
+            margin: 40px auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 5px 20px rgba(0,0,0,0.3);
+        }
+
+        input[type="file"] {
+            margin: 15px;
+        }
+
+        button {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .upload-btn {
+            background-color: #2a5298;
+            color: white;
+        }
+
+        .download-btn {
+            background-color: green;
+            color: white;
+        }
+
+        .delete-btn {
+            background-color: red;
+            color: white;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+
+        th {
+            background-color: #2a5298;
+            color: white;
+        }
+
+        .logout {
+            margin-top: 20px;
+            display: inline-block;
+            color: red;
+            font-weight: bold;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Encrypted Cloud File Storage</h1>
+
+<div class="container">
+
+    <h3>Welcome {{ session['user'] }}</h3>
+
+    <!-- 🔥 FIXED UPLOAD FORM -->
+    <form action="/upload" method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" required>
+        <br>
+        <button type="submit" class="upload-btn">Upload File</button>
+    </form>
+
+    <h3>Uploaded Files</h3>
+
+    <table>
+        <tr>
+            <th>File Name</th>
+            <th>Download</th>
+            <th>Delete</th>
+        </tr>
+
+        {% for file in files %}
+        <tr>
+            <td>{{ file.original_filename }}</td>
+            <td>
+                <a href="/download/{{ file.file_id }}">
+                    <button class="download-btn">Download</button>
+                </a>
+            </td>
+            <td>
+                <a href="/delete/{{ file.file_id }}">
+                    <button class="delete-btn">Delete</button>
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="/logout" class="logout">Logout</a>
+
+</div>
+
+</body>
+</html>
